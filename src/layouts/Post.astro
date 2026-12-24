@@ -1,0 +1,75 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+const date = new Date(frontmatter.date + 'T12:00:00');
+const formatted = date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title={`${frontmatter.title} · Ericki Lisboa`} description={frontmatter.description}>
+  <main>
+    <p class="back"><a href="/">Ericki Lisboa</a></p>
+    <article>
+      <h1>{frontmatter.title}</h1>
+      <p class="date"><time datetime={frontmatter.date}>{formatted}</time></p>
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+    <footer>
+      <p><a href="/posts/">Todos os textos</a></p>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .back { margin: 0 0 56px; }
+  .back a {
+    color: var(--paper);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .back a:hover { color: var(--blue); }
+  h1 {
+    margin: 0;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  .date { margin: 20px 0 48px; color: var(--dim); }
+  .prose { max-width: 42em; font-size: 1.125rem; }
+  .prose :global(p) { margin: 0 0 1.4em; }
+  .prose :global(h2) {
+    margin: 2em 0 .6em;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.7rem;
+    line-height: 1.15;
+  }
+  .prose :global(a) { color: var(--blue); text-underline-offset: 3px; }
+  .prose :global(code) {
+    background: #171716;
+    padding: .1em .35em;
+    font-size: .92em;
+  }
+  .prose :global(pre) {
+    background: #101010;
+    border: 1px solid var(--line);
+    padding: 20px;
+    overflow-x: auto;
+  }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(blockquote) {
+    margin: 0 0 1.4em;
+    padding-left: 20px;
+    border-left: 3px solid #0d80bf;
+    color: var(--dim);
+  }
+  .prose :global(img) { max-width: 100%; height: auto; }
+  footer { margin-top: 88px; border-top: 1px solid var(--line); padding-top: 28px; }
+  footer a { color: var(--paper); text-underline-offset: 3px; }
+  footer a:hover { color: var(--blue); }
+</style>
