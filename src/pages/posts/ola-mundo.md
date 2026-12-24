@@ -8,6 +8,6 @@ description: O primeiro texto deste site, e por que ele existe.
 
 Este é o primeiro texto do meu site.
 
-A ideia é simples: ter um canto meu na internet, sem depender de rede social nenhuma. Aqui eu posso escrever quando quiser, sobre o que quiser. Programação por hobby, Grêmio, ou qualquer outra coisa que me der na telha.
+Criei esse site para ter um lugar meu na internet, sem depender de rede social. Vou postar aqui quando tiver algo para dizer, provavelmente sobre programação ou Grêmio.
 
-Por enquanto é só isso. O resto vem com o tempo.
+Por enquanto é isso.
